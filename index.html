@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Calbet — Sylvain Calbet | Boucherie, Charcuterie, Traiteur &amp; Rôtisserie à Rieumes</title>
+  <meta name="description" content="Maison Calbet (Sylvain Calbet) à Rieumes, 25 Allée de la Libération. Boucherie, charcuterie artisanale, traiteur et rôtisserie. Tél. 05 61 91 44 37." />
+  <link rel="icon" type="image/png" href="vache.png" />
+
+  <!-- Données structurées SEO Local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ButcherShop",
+    "name": "Maison Calbet — Sylvain Calbet",
+    "logo": "VacheCalbet.jpeg",
+    "image": "VacheCalbet.jpeg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "25 Allée de la Libération",
+      "addressLocality": "Rieumes",
+      "postalCode": "31370",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33561914437",
+    "email": "boucheriecalbet@orange.fr",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:30",
+        "closes": "12:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "15:30",
+        "closes": "19:15"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "09:00",
+        "closes": "12:30"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #1f1a17;
+      --muted: #665c54;
+      --primary: #7a1f1f;      /* Bordeaux artisan */
+      --primary-dark: #5c1616;
+      --accent: #c59b5f;       /* Doré discret */
+      --border: #e6dfd5;
+      --radius: 12px;
+      --max-w: 1040px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 78px;
+      object-fit: contain;
+      border-radius: 6px;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: rgba(122, 31, 31, 0.06); }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 3.5rem 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(197, 155, 95, 0.16);
+      color: #7a5824;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+      max-width: 52ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 12px 30px rgba(31, 26, 23, 0.05);
+    }
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .hero-card-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+    .status-open { background: #e8f5e9; color: #1b5e20; }
+    .status-closed { background: #fbe9e7; color: #8c2017; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Sections */
+    section {
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 3rem 1.25rem;
+    }
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Bloc Traiteur */
+    .traiteur-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .traiteur-box p { color: rgba(255, 255, 255, 0.88); max-width: 55ch; margin-top: 0.4rem; }
+    .traiteur-box .btn { background: #fff; color: var(--primary); }
+
+    /* Horaires & Contact */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .hours-list { list-style: none; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+    .hours-list li:last-child { border-bottom: none; }
+    .contact-links {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .contact-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .contact-links a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .footer-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+    }
+
+    /* Barre d'appel fixe sur mobile */
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      gap: 0.75rem;
+      z-index: 200;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      body { padding-bottom: 72px; }
+      .mobile-cta { display: flex; }
+      .mobile-cta .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">
+        <img src="VacheCalbet.jpeg" alt="Logo Maison Calbet" class="brand-logo" />
+        <span>Maison Calbet</span>
+      </a>
+      <div class="nav-links">
+        <a href="#savoir-faire">Savoir-faire</a>
+        <a href="#traiteur">Traiteur</a>
+        <a href="#horaires">Horaires</a>
+        <a href="tel:+33561914437" class="btn btn-primary">Appeler</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge">Sylvain Calbet &bull; Boucherie &bull; Charcuterie &bull; Rôtisserie</span>
+        <h1>Le goût du métier, au cœur de Rieumes.</h1>
+        <p>
+          Retrouvez la maison de <strong>Sylvain Calbet</strong> au 25 Allée de la Libération :
+          viandes sélectionnées, charcuterie artisanale, rôtisserie et préparations maison.
+          Commandez facilement par téléphone ou par e-mail.
+        </p>
+        <div class="hero-actions">
+          <a href="tel:+33561914437" class="btn btn-primary">05 61 91 44 37</a>
+          <a href="mailto:boucheriecalbet@orange.fr" class="btn btn-outline">Envoyer un e-mail</a>
+          <a href="https://maps.google.com/?q=25+All%C3%A9e+de+la+Lib%C3%A9ration,+31370+Rieumes" target="_blank" rel="noopener" class="btn btn-outline">Itinéraire</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <div id="live-status" class="status-pill status-closed">
+            <span class="status-dot"></span>
+            <span>Vérification des horaires...</span>
+          </div>
+          <img src="VacheCalbet.jpeg" alt="" aria-hidden="true" class="hero-card-logo" />
+        </div>
+        <h2 style="font-family: Georgia, serif; font-size: 1.35rem; margin-bottom: 0.75rem;">
+          Maison Calbet — Sylvain Calbet
+        </h2>
+        <p style="font-size: 0.95rem; margin-bottom: 1rem;">
+          25 Allée de la Libération<br />
+          31370 Rieumes
+        </p>
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          Mar – Sam : 8h30–12h30 / 15h30–19h15<br />
+          Dimanche : 9h00–12h30 &bull; Lundi : fermé
+        </p>
+      </aside>
+    </div>
+
+    <section id="savoir-faire">
+      <h2 class="section-title">Nos spécialités en boutique</h2>
+      <p class="section-sub">Des produits préparés sur place, adaptés aux repas du quotidien comme aux grandes tables.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Boucherie &amp; Rôtisserie</h3>
+          <p>Pièces de bœuf, veau, agneau, volaille, grillades de saison et rôtisserie préparées à la demande.</p>
+        </article>
+        <article class="card">
+          <h3>Charcuterie</h3>
+          <p>Spécialités charcutières, terrines et préparations maison pour l’apéritif ou les repas de famille.</p>
+        </article>
+        <article class="card">
+          <h3>Plateaux &amp; Fêtes</h3>
+          <p>Colis de viande, plateaux apéritifs et commandes sur mesure pour vos repas de fin d’année et week-ends.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="traiteur">
+      <div class="traiteur-box">
+        <div>
+          <h2 style="font-family: Georgia, serif; font-size: 1.7rem;">Un événement à organiser ?</h2>
+          <p>
+            Découvrez également <strong>Calbet Traiteur</strong> (23 Allée de la Libération, juste à côté)
+            pour vos réceptions, repas associatifs, entreprises et événements familiaux autour de Rieumes.
+          </p>
+        </div>
+        <a href="tel:+33561914437" class="btn">Demander un renseignement</a>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <h2 class="section-title">Horaires &amp; Accès</h2>
+      <p class="section-sub">Nous vous accueillons au centre du village, Allée de la Libération.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Horaires de la boucherie</h3>
+          <ul class="hours-list">
+            <li><span>Lundi</span><span>Fermé</span></li>
+            <li><span>Mardi</span><span>08h30 – 12h30 &bull; 15h30 – 19h15</span></li>
+            <li><span>Mercredi</span><span>08h30 – 12h30 &bull; 15h30 – 19h15</span></li>
+            <li><span>Jeudi</span><span>08h30 – 12h30 &bull; 15h30 – 19h15</span></li>
+            <li><span>Vendredi</span><span>08h30 – 12h30 &bull; 15h30 – 19h15</span></li>
+            <li><span>Samedi</span><span>08h30 – 12h30 &bull; 15h30 – 19h15</span></li>
+            <li><span>Dimanche</span><span>09h00 – 12h30</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Nous trouver</h3>
+          <p style="margin-bottom: 0.75rem;">
+            <strong>Maison Calbet — Sylvain Calbet</strong><br />
+            25 Allée de la Libération, 31370 Rieumes
+          </p>
+          <div class="contact-links" style="margin-bottom: 1rem;">
+            <a href="tel:+33561914437">Tél. : 05 61 91 44 37</a>
+            <a href="mailto:boucheriecalbet@orange.fr">E-mail : boucheriecalbet@orange.fr</a>
+          </div>
+          <p style="margin-bottom: 1.25rem; font-size: 0.9rem;">
+            <em>Service traiteur (n°23) :</em> Lun–Ven 8h30–17h00, Sam 8h00–13h00.
+          </p>
+          <a href="https://maps.google.com/?q=25+All%C3%A9e+de+la+Lib%C3%A9ration,+31370+Rieumes" target="_blank" rel="noopener" class="btn btn-outline">
+            Ouvrir dans Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="VacheCalbet.jpeg" alt="" aria-hidden="true" class="footer-logo" />
+    <div>&copy; <span id="year"></span> Maison Calbet (Sylvain Calbet) — Rieumes. Démo de site vitrine local.</div>
+  </footer>
+
+  <!-- Barre mobile fixe -->
+  <div class="mobile-cta">
+    <a href="tel:+33561914437" class="btn btn-primary">Appeler</a>
+    <a href="https://maps.google.com/?q=25+All%C3%A9e+de+la+Lib%C3%A9ration,+31370+Rieumes" target="_blank" rel="noopener" class="btn btn-outline">Itinéraire</a>
+  </div>
+
+  <script>
+    // Année automatique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Badge "Ouvert / Fermé" en temps réel (heure locale France)
+    function updateStatus() {
+      const el = document.getElementById("live-status");
+      const now = new Date();
+      const day = now.getDay(); // 0 = Dim, 1 = Lun, ..., 6 = Sam
+      const mins = now.getHours() * 60 + now.getMinutes();
+
+      let isOpen = false;
+      if (day >= 2 && day <= 6) {
+        isOpen = (mins >= 8 * 60 + 30 && mins < 12 * 60 + 30) ||
+                 (mins >= 15 * 60 + 30 && mins < 19 * 60 + 15);
+      } else if (day === 0) {
+        isOpen = mins >= 9 * 60 && mins < 12 * 60 + 30;
+      }
+
+      if (isOpen) {
+        el.className = "status-pill status-open";
+        el.innerHTML = '<span class="status-dot"></span><span>Ouvert actuellement</span>';
+      } else {
+        el.className = "status-pill status-closed";
+        el.innerHTML = '<span class="status-dot"></span><span>Fermé actuellement</span>';
+      }
+    }
+    updateStatus();
+  </script>
+</body>
+</html>
